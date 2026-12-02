@@ -2,11 +2,11 @@
 
 Use Seedream through Ace Data Cloud in a self-hosted Activepieces workflow. [中文指南](README.zh-CN.md)
 
-**Distribution:** Install `@acedatacloud/piece-seedream@0.1.1` as a custom Piece from NPM Registry in Activepieces 0.92.2 or newer. npm publication does not make this Piece searchable in the shared Activepieces catalog.
+**Distribution:** Install `@acedatacloud/piece-seedream` (this source targets `0.1.5`; check npm for the published version) as a custom Piece from NPM Registry in Activepieces 0.92.2 or newer. npm publication does not make this Piece searchable in the shared Activepieces catalog.
 
 ## Setup
 
-1. In **Platform Admin → Catalogue → Pieces → Install Piece → NPM Registry**, enter `@acedatacloud/piece-seedream` and version `0.1.4`.
+1. In **Platform Admin → Catalogue → Pieces → Install Piece → NPM Registry**, enter `@acedatacloud/piece-seedream` and the published version (this release targets `0.1.5`).
 2. Register or sign in at [Ace Data Cloud Applications](https://platform.acedata.cloud/console/applications?utm_source=opensource&utm_medium=referral&utm_campaign=evergreen). The page prepares your **General Application** card automatically. If the card has no key, select **Create API Key** first. Use the **General Application** card and confirm your account has **Seedream** access. A General key can access the services your account is entitled to use; a service-specific key is limited to that service.
 3. Click the copy button beside **API KEY** on the application card, or choose **Manage Keys → Create** to create a separate key named `Activepieces Seedream`. Set expiry and usage limits as needed. If you restrict **Allowed APIs**, include both `/seedream/images` and `/seedream/tasks`, then copy the key.
 4. Create an Activepieces connection and enter only the API key, without `Bearer `. A `platform-...` management token is not a generation API key. Keep the key in the connection, never in a flow export. Check [current pricing](https://platform.acedata.cloud/models?utm_source=opensource&utm_medium=referral&utm_campaign=evergreen) before generation. If the General Application balance is low, click **Top Up** on that card.
