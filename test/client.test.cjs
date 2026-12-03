@@ -11,23 +11,25 @@ test('every published action resolves to a bounded Ace API operation', () => {
 });
 
 test('an outer pending task hides preview media and nested success', () => {
-  const result = normalizeResult({ finished_at: null, response: { state: 'succeeded', data: [{ video_url: 'https://example.com/preview.mp4' }] } }, 'same-task', { retrieved: true });
+  const result = normalizeResult({ id: 'same-task', finished_at: null, response: { state: 'succeeded', data: [{ image_url: 'https://example.com/preview.png' }] } }, 'same-task', { retrieved: true });
   assert.equal(result.status, 'pending');
   assert.deepEqual(result.media_urls, []);
+  assert.doesNotMatch(JSON.stringify(result), /preview\.png/);
 });
 
 test('a completed task returns only final media and removes routing fields', () => {
-  const result = normalizeResult({ finished_at: '2026-10-12T00:00:00Z', response: JSON.stringify({ state: 'completed', data: [{ image_url: 'https://example.com/final.png', supplier: 'internal' }] }) }, 'same-task', { retrieved: true });
+  const result = normalizeResult({ id: 'same-task', finished_at: '2026-10-12T00:00:00Z', response: JSON.stringify({ state: 'completed', data: [{ image_url: 'https://example.com/final.png', supplier: 'internal' }] }) }, 'same-task', { retrieved: true });
   assert.equal(result.status, 'succeeded');
   assert.deepEqual(result.media_urls, ['https://example.com/final.png']);
   assert.equal(JSON.stringify(result).includes('internal'), false);
 });
 
 test('failure cannot be treated as successful preview media', () => {
-  const result = normalizeResult({ response: { state: 'failed', error: { message: 'private detail' }, image_url: 'https://example.com/preview.png' } }, 'same-task', { retrieved: true });
+  const result = normalizeResult({ id: 'same-task', finished_at: 1, response: { state: 'failed', error: { message: 'private detail' }, image_url: 'https://example.com/preview.png' } }, 'same-task', { retrieved: true });
   assert.equal(result.status, 'failed');
   assert.deepEqual(result.media_urls, []);
   assert.equal(JSON.stringify(result).includes('private detail'), false);
+  assert.doesNotMatch(JSON.stringify(result), /preview\.png/);
 });
 
 test('Seedream generation uses async without a fake callback and validates required prompt', () => {
@@ -39,10 +41,11 @@ test('Seedream generation uses async without a fake callback and validates requi
 });
 
 test('Seedream can return partial media without claiming full success', () => {
-  const result = normalizeResult({ finished_at: '2026-10-12T00:00:00Z', response: { data: [{ state: 'succeeded', image_url: 'https://example.com/one.png' }, { state: 'failed', error: 'failed' }] } }, 'same-task', { retrieved: true, partialAllowed: true });
+  const result = normalizeResult({ id: 'same-task', finished_at: '2026-10-12T00:00:00Z', response: { data: [{ state: 'succeeded', image_url: 'https://example.com/one.png' }, { state: 'failed', error: 'failed', image_url: 'https://example.com/bad-preview.png' }] } }, 'same-task', { retrieved: true, partialAllowed: true });
   assert.equal(result.status, 'partial');
   assert.equal(result.success, false);
   assert.deepEqual(result.media_urls, ['https://example.com/one.png']);
+  assert.doesNotMatch(JSON.stringify(result), /bad-preview\.png/);
 });
 
 test('public contract examples prepare the documented request', () => {

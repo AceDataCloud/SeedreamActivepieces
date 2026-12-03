@@ -95,7 +95,7 @@ export const seedream_tasks_retrieve_batch = createAction({
   description: "Retrieve existing tasks by ID without repeating generation.",
   auth: pieceAuth,
   props: {
-    "ids": Property.LongText({ displayName: "Ids", description: "Use the task ID or IDs returned by earlier submissions. Enter a JSON array or object where applicable.", required: true }),
+    "ids": Property.LongText({ displayName: "Task IDs", description: "1–50 original task IDs, one per line, comma-separated, or a JSON array.", required: true }),
   },
   async run(context) {
     return invoke("seedream_tasks_retrieve_batch", context.propsValue as Record<string, unknown>, context.auth.secret_text);

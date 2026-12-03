@@ -1,0 +1,700 @@
+{
+  "logoSha256": "1ac6be85f2dfe64cb280c010a9894d5df7d9d34304f0fbd41b7b7170caa699d4",
+  "cases": [
+    {
+      "name": "submit_once",
+      "action": "seedream_generate_image",
+      "input": {
+        "prompt": "Fixture sunrise",
+        "model": "doubao-seedream-5-0-lite-260128",
+        "size": "2K",
+        "sequential_image_generation": "disabled",
+        "watermark": false,
+        "output_format": "jpeg"
+      },
+      "route": "/seedream/images",
+      "request": {
+        "model": "doubao-seedream-5-0-lite-260128",
+        "prompt": "Fixture sunrise",
+        "size": "2K",
+        "sequential_image_generation": "disabled",
+        "response_format": "url",
+        "watermark": false,
+        "output_format": "jpeg",
+        "async": true,
+        "stream": false
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "task_id": "c823e997-ace8-422a-a59a-7480aace2d56"
+        }
+      },
+      "expected": {
+        "status": "pending",
+        "success": false,
+        "task_id": "c823e997-ace8-422a-a59a-7480aace2d56",
+        "trace_id": "",
+        "media_urls": [],
+        "data": {
+          "task_id": "c823e997-ace8-422a-a59a-7480aace2d56"
+        },
+        "result": {
+          "task_id": "c823e997-ace8-422a-a59a-7480aace2d56"
+        }
+      },
+      "error": null
+    },
+    {
+      "name": "pending_original",
+      "action": "seedream_task_retrieve",
+      "input": {
+        "task_id": "c823e997-ace8-422a-a59a-7480aace2d56",
+        "wait_seconds": 0
+      },
+      "route": "/seedream/tasks",
+      "request": {
+        "action": "retrieve",
+        "id": "c823e997-ace8-422a-a59a-7480aace2d56"
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "id": "c823e997-ace8-422a-a59a-7480aace2d56",
+          "trace_id": "fixture-original-trace",
+          "finished_at": null,
+          "response": {
+            "success": true,
+            "task_id": "c823e997-ace8-422a-a59a-7480aace2d56",
+            "data": [
+              {
+                "image_url": "https://example.test/preview.png"
+              }
+            ]
+          }
+        }
+      },
+      "expected": {
+        "status": "pending",
+        "success": false,
+        "task_id": "c823e997-ace8-422a-a59a-7480aace2d56",
+        "trace_id": "fixture-original-trace",
+        "media_urls": [],
+        "data": [
+          {}
+        ],
+        "result": {
+          "success": true,
+          "task_id": "c823e997-ace8-422a-a59a-7480aace2d56",
+          "data": [
+            {}
+          ]
+        }
+      },
+      "error": null
+    },
+    {
+      "name": "succeeded_original",
+      "action": "seedream_task_retrieve",
+      "input": {
+        "task_id": "c823e997-ace8-422a-a59a-7480aace2d56",
+        "wait_seconds": 0
+      },
+      "route": "/seedream/tasks",
+      "request": {
+        "action": "retrieve",
+        "id": "c823e997-ace8-422a-a59a-7480aace2d56"
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "id": "c823e997-ace8-422a-a59a-7480aace2d56",
+          "trace_id": "fixture-original-trace",
+          "finished_at": 1,
+          "response": {
+            "success": true,
+            "task_id": "c823e997-ace8-422a-a59a-7480aace2d56",
+            "data": [
+              {
+                "image_url": "https://example.test/final.png"
+              }
+            ]
+          }
+        }
+      },
+      "expected": {
+        "status": "succeeded",
+        "success": true,
+        "task_id": "c823e997-ace8-422a-a59a-7480aace2d56",
+        "trace_id": "fixture-original-trace",
+        "media_urls": [
+          "https://example.test/final.png"
+        ],
+        "data": [
+          {
+            "image_url": "https://example.test/final.png"
+          }
+        ],
+        "result": {
+          "success": true,
+          "task_id": "c823e997-ace8-422a-a59a-7480aace2d56",
+          "data": [
+            {
+              "image_url": "https://example.test/final.png"
+            }
+          ]
+        }
+      },
+      "error": null
+    },
+    {
+      "name": "edit_image",
+      "action": "seedream_edit_image",
+      "input": {
+        "prompt": "Make blue",
+        "image": "https://example.test/a.png",
+        "model": "doubao-seedream-5-0-lite-260128",
+        "size": "2K"
+      },
+      "route": "/seedream/images",
+      "request": {
+        "model": "doubao-seedream-5-0-lite-260128",
+        "prompt": "Make blue",
+        "image": "https://example.test/a.png",
+        "size": "2K",
+        "response_format": "url",
+        "async": true,
+        "stream": false
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "task_id": "edit-task"
+        }
+      },
+      "expected": {
+        "status": "pending",
+        "success": false,
+        "task_id": "edit-task",
+        "trace_id": "",
+        "media_urls": [],
+        "data": {
+          "task_id": "edit-task"
+        },
+        "result": {
+          "task_id": "edit-task"
+        }
+      },
+      "error": null
+    },
+    {
+      "name": "decompose_image",
+      "action": "seedream_decompose_image",
+      "input": {
+        "image": "https://example.test/a.png"
+      },
+      "route": "/seedream/images",
+      "request": {
+        "model": "doubao-seedream-5-0-pro-260628",
+        "image": "https://example.test/a.png",
+        "size": "auto",
+        "response_format": "url",
+        "layer_decomposition": true,
+        "async": true
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "task_id": "decompose-task"
+        }
+      },
+      "expected": {
+        "status": "pending",
+        "success": false,
+        "task_id": "decompose-task",
+        "trace_id": "",
+        "media_urls": [],
+        "data": {
+          "task_id": "decompose-task"
+        },
+        "result": {
+          "task_id": "decompose-task"
+        }
+      },
+      "error": null
+    },
+    {
+      "name": "batch_mixed",
+      "action": "seedream_tasks_retrieve_batch",
+      "input": {
+        "ids": "first,second\nmissing"
+      },
+      "route": "/seedream/tasks",
+      "request": {
+        "action": "retrieve_batch",
+        "ids": [
+          "first",
+          "second",
+          "missing"
+        ]
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "items": [
+            {
+              "id": "second",
+              "finished_at": null,
+              "response": {
+                "data": [
+                  {
+                    "image_url": "https://example.test/preview.png"
+                  }
+                ]
+              }
+            },
+            null,
+            {
+              "id": "first",
+              "finished_at": 1,
+              "response": {
+                "success": true,
+                "task_id": "first",
+                "data": [
+                  {
+                    "image_url": "https://example.test/first.png"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "expected": {
+        "status": "pending",
+        "success": false,
+        "task_id": "",
+        "trace_id": "",
+        "media_urls": [
+          "https://example.test/first.png"
+        ],
+        "data": [
+          {
+            "status": "succeeded",
+            "success": true,
+            "task_id": "first",
+            "trace_id": "",
+            "media_urls": [
+              "https://example.test/first.png"
+            ],
+            "data": [
+              {
+                "image_url": "https://example.test/first.png"
+              }
+            ],
+            "result": {
+              "success": true,
+              "task_id": "first",
+              "data": [
+                {
+                  "image_url": "https://example.test/first.png"
+                }
+              ]
+            }
+          },
+          {
+            "status": "pending",
+            "success": false,
+            "task_id": "second",
+            "trace_id": "",
+            "media_urls": [],
+            "data": [
+              {}
+            ],
+            "result": {
+              "data": [
+                {}
+              ]
+            }
+          },
+          {
+            "status": "not_found",
+            "success": false,
+            "task_id": "missing",
+            "trace_id": "",
+            "media_urls": [],
+            "data": null,
+            "result": null
+          }
+        ],
+        "result": {
+          "items": [
+            {
+              "status": "succeeded",
+              "success": true,
+              "task_id": "first",
+              "trace_id": "",
+              "media_urls": [
+                "https://example.test/first.png"
+              ],
+              "data": [
+                {
+                  "image_url": "https://example.test/first.png"
+                }
+              ],
+              "result": {
+                "success": true,
+                "task_id": "first",
+                "data": [
+                  {
+                    "image_url": "https://example.test/first.png"
+                  }
+                ]
+              }
+            },
+            {
+              "status": "pending",
+              "success": false,
+              "task_id": "second",
+              "trace_id": "",
+              "media_urls": [],
+              "data": [
+                {}
+              ],
+              "result": {
+                "data": [
+                  {}
+                ]
+              }
+            },
+            {
+              "status": "not_found",
+              "success": false,
+              "task_id": "missing",
+              "trace_id": "",
+              "media_urls": [],
+              "data": null,
+              "result": null
+            }
+          ]
+        }
+      },
+      "error": null
+    },
+    {
+      "name": "partial_group",
+      "action": "seedream_task_retrieve",
+      "input": {
+        "task_id": "partial",
+        "wait_seconds": 0
+      },
+      "route": "/seedream/tasks",
+      "request": {
+        "action": "retrieve",
+        "id": "partial"
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "id": "partial",
+          "finished_at": 1,
+          "response": {
+            "success": true,
+            "task_id": "partial",
+            "data": [
+              {
+                "image_url": "https://example.test/good.png"
+              },
+              {
+                "error": {
+                  "code": "failed"
+                },
+                "image_url": "https://example.test/bad.png"
+              }
+            ]
+          }
+        }
+      },
+      "expected": {
+        "status": "partial",
+        "success": false,
+        "task_id": "partial",
+        "trace_id": "",
+        "media_urls": [
+          "https://example.test/good.png"
+        ],
+        "data": [
+          {
+            "image_url": "https://example.test/good.png"
+          },
+          {
+            "error": "Operation failed; inspect its task or trace ID."
+          }
+        ],
+        "result": {
+          "success": true,
+          "task_id": "partial",
+          "data": [
+            {
+              "image_url": "https://example.test/good.png"
+            },
+            {
+              "error": "Operation failed; inspect its task or trace ID."
+            }
+          ]
+        }
+      },
+      "error": null
+    },
+    {
+      "name": "task_not_found",
+      "action": "seedream_task_retrieve",
+      "input": {
+        "task_id": "missing",
+        "wait_seconds": 0
+      },
+      "route": "/seedream/tasks",
+      "request": {
+        "action": "retrieve",
+        "id": "missing"
+      },
+      "response": {
+        "status": 200,
+        "body": {}
+      },
+      "expected": null,
+      "error": "Task not found"
+    },
+    {
+      "name": "wrong_task",
+      "action": "seedream_task_retrieve",
+      "input": {
+        "task_id": "requested",
+        "wait_seconds": 0
+      },
+      "route": "/seedream/tasks",
+      "request": {
+        "action": "retrieve",
+        "id": "requested"
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "id": "other",
+          "finished_at": 1,
+          "response": {
+            "task_id": "other",
+            "success": true,
+            "data": [
+              {
+                "image_url": "https://example.test/other.png"
+              }
+            ]
+          }
+        }
+      },
+      "expected": null,
+      "error": "original task"
+    },
+    {
+      "name": "finished_no_image",
+      "action": "seedream_task_retrieve",
+      "input": {
+        "task_id": "empty",
+        "wait_seconds": 0
+      },
+      "route": "/seedream/tasks",
+      "request": {
+        "action": "retrieve",
+        "id": "empty"
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "id": "empty",
+          "finished_at": 1,
+          "response": {
+            "success": true,
+            "task_id": "empty",
+            "data": []
+          }
+        }
+      },
+      "expected": null,
+      "error": "no final image"
+    },
+    {
+      "name": "pending_child",
+      "action": "seedream_task_retrieve",
+      "input": {
+        "task_id": "child",
+        "wait_seconds": 0
+      },
+      "route": "/seedream/tasks",
+      "request": {
+        "action": "retrieve",
+        "id": "child"
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "id": "child",
+          "finished_at": 1,
+          "response": {
+            "data": [
+              {
+                "state": "pending",
+                "image_url": "https://example.test/wait.png"
+              }
+            ]
+          }
+        }
+      },
+      "expected": {
+        "status": "pending",
+        "success": false,
+        "task_id": "child",
+        "trace_id": "",
+        "media_urls": [],
+        "data": [
+          {
+            "state": "pending"
+          }
+        ],
+        "result": {
+          "data": [
+            {
+              "state": "pending"
+            }
+          ]
+        }
+      },
+      "error": null
+    },
+    {
+      "name": "duplicate_ids",
+      "action": "seedream_tasks_retrieve_batch",
+      "input": {
+        "ids": "first,first"
+      },
+      "route": null,
+      "request": null,
+      "response": null,
+      "expected": null,
+      "error": "unique"
+    },
+    {
+      "name": "batch_wrong_id",
+      "action": "seedream_tasks_retrieve_batch",
+      "input": {
+        "ids": "first"
+      },
+      "route": "/seedream/tasks",
+      "request": {
+        "action": "retrieve_batch",
+        "ids": [
+          "first"
+        ]
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "items": [
+            {
+              "id": "other",
+              "finished_at": null
+            }
+          ]
+        }
+      },
+      "expected": null,
+      "error": "original tasks"
+    },
+    {
+      "name": "missing_prompt",
+      "action": "seedream_generate_image",
+      "input": {
+        "prompt": "",
+        "model": "doubao-seedream-5-0-lite-260128",
+        "size": "2K"
+      },
+      "route": null,
+      "request": null,
+      "response": null,
+      "expected": null,
+      "error": "prompt"
+    },
+    {
+      "name": "missing_reference",
+      "action": "seedream_edit_image",
+      "input": {
+        "prompt": "Edit",
+        "image": "",
+        "model": "doubao-seedream-5-0-lite-260128",
+        "size": "2K"
+      },
+      "route": null,
+      "request": null,
+      "response": null,
+      "expected": null,
+      "error": "reference image"
+    },
+    {
+      "name": "submit_429",
+      "action": "seedream_generate_image",
+      "input": {
+        "prompt": "rate limit",
+        "model": "doubao-seedream-5-0-lite-260128",
+        "size": "2K"
+      },
+      "route": "/seedream/images",
+      "request": {
+        "model": "doubao-seedream-5-0-lite-260128",
+        "prompt": "rate limit",
+        "size": "2K",
+        "response_format": "url",
+        "async": true,
+        "stream": false
+      },
+      "response": {
+        "status": 429,
+        "body": {
+          "error": "fixture"
+        }
+      },
+      "expected": null,
+      "error": "HTTP 429"
+    },
+    {
+      "name": "missing_submission_id",
+      "action": "seedream_generate_image",
+      "input": {
+        "prompt": "idless",
+        "model": "doubao-seedream-5-0-lite-260128",
+        "size": "2K"
+      },
+      "route": "/seedream/images",
+      "request": {
+        "model": "doubao-seedream-5-0-lite-260128",
+        "prompt": "idless",
+        "size": "2K",
+        "response_format": "url",
+        "async": true,
+        "stream": false
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "success": true,
+          "data": [
+            {
+              "image_url": "https://example.test/preview.png"
+            }
+          ]
+        }
+      },
+      "expected": null,
+      "error": "No task ID"
+    }
+  ]
+}
