@@ -2,11 +2,11 @@
 
 Use Seedream through Ace Data Cloud in a self-hosted Activepieces workflow. [中文指南](README.zh-CN.md)
 
-**Distribution:** Install `@acedatacloud/piece-seedream` (this source targets `0.1.5`; check npm for the published version) as a custom Piece from NPM Registry in Activepieces 0.92.2 or newer. npm publication does not make this Piece searchable in the shared Activepieces catalog.
+**Distribution:** Install `@acedatacloud/piece-seedream` (this source targets `0.1.6`; check npm for the published version) as a custom Piece from NPM Registry in Activepieces 0.92.2 or newer. npm publication does not make this Piece searchable in the shared Activepieces catalog.
 
 ## Setup
 
-1. In **Platform Admin → Catalogue → Pieces → Install Piece → NPM Registry**, enter `@acedatacloud/piece-seedream` and the published version (this release targets `0.1.5`).
+1. In **Platform Admin → Catalogue → Pieces → Install Piece → NPM Registry**, enter `@acedatacloud/piece-seedream` and the published version (this release targets `0.1.6`).
 2. Register or sign in at [Ace Data Cloud Applications](https://platform.acedata.cloud/console/applications?utm_source=opensource&utm_medium=referral&utm_campaign=evergreen). The page prepares your **General Application** card automatically. If the card has no key, select **Create API Key** first. Use the **General Application** card and confirm your account has **Seedream** access. A General key can access the services your account is entitled to use; a service-specific key is limited to that service.
 3. Click the copy button beside **API KEY** on the application card, or choose **Manage Keys → Create** to create a separate key named `Activepieces Seedream`. Set expiry and usage limits as needed. If you restrict **Allowed APIs**, include both `/seedream/images` and `/seedream/tasks`, then copy the key.
 4. Create an Activepieces connection and enter only the API key, without `Bearer `. A `platform-...` management token is not a generation API key. Keep the key in the connection, never in a flow export. Check [current pricing](https://platform.acedata.cloud/models?utm_source=opensource&utm_medium=referral&utm_campaign=evergreen) before generation. If the General Application balance is low, click **Top Up** on that card.
@@ -25,6 +25,8 @@ Use Seedream through Ace Data Cloud in a self-hosted Activepieces workflow. [中
 The actions above map to the published API operations used by the [Ace Data Cloud Dify plugin](https://github.com/AceDataCloud/SeedreamDify), source revision `f47ac6b322eed59a3bb3ef924ea9fa82ea120ad4`. Parameter forms and request validation use that contract snapshot. The Dify source is a mapping reference; this package has its own release and installation state.
 
 Async submission returns a `task_id` when accepted. Use the task retrieval action with that **same ID** until `status=succeeded`, `partial`, or `failed`; pending previews are not final media. A timeout does not prove the request was rejected. Inspect [request history](https://platform.acedata.cloud/console/usages?utm_source=opensource&utm_medium=referral&utm_campaign=evergreen) before submitting again. No paid action is automatically retried. Delete/archive operations require **Confirm**.
+
+Batch lookup accepts 1–50 original task IDs, one per line, comma-separated, or as a JSON array. Results preserve the requested order; missing tasks are `not_found`. The batch is successful only when every task succeeded. A `partial` image group exposes successful images but not failed-item previews; pending or failed tasks do not expose preview media as final output.
 
 Only your API key and selected inputs are sent to `https://api.acedata.cloud`. Results remove credential and internal routing fields. Do not put keys in exported flows. The Piece does not fetch reference URLs itself. API billing is recorded in Credits in your Ace Data Cloud account; workflow runs are not a billing ledger.
 
