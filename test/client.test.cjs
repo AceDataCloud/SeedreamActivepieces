@@ -59,3 +59,31 @@ test('public contract examples prepare the documented request', () => {
     }
   }
 });
+
+test('Seedream exposes six image models and three split models without changing defaults', () => {
+  const { seedream_generate_image, seedream_edit_image, seedream_decompose_image } = require('../dist/src/lib/actions.js');
+  const { seedreamModels } = require('../dist/src/lib/contracts.js');
+  for (const action of [seedream_generate_image, seedream_edit_image]) {
+    assert.deepEqual(new Set(action.props.model.options.options.map(option => option.value)),
+      new Set(Object.values(seedreamModels)));
+    assert.equal(action.props.model.defaultValue, seedreamModels.lite);
+  }
+  assert.deepEqual(seedream_decompose_image.props.model.options.options.map(option => option.value),
+    [seedreamModels.seedream55, seedreamModels.flash, seedreamModels.pro]);
+  assert.equal(seedream_decompose_image.props.model.defaultValue, seedreamModels.pro);
+});
+
+test('every CE creation case prepares the intended async request or fails before HTTP', () => {
+  const { cases } = require('../scripts/ce-fixture-cases.json');
+  for (const entry of cases.filter(item => item.route === '/seedream/images')) {
+    if (entry.request === null) {
+      assert.throws(() => prepareRequest(entry.action, entry.input),
+        error => error.message.toLowerCase().includes(entry.error.toLowerCase()), entry.name);
+    } else {
+      const request = prepareRequest(entry.action, entry.input);
+      assert.equal(request.asynchronous, true, entry.name);
+      assert.equal(request.readOnly, false, entry.name);
+      assert.deepEqual(request.body, entry.request, entry.name);
+    }
+  }
+});

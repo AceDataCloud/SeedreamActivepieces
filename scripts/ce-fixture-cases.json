@@ -695,6 +695,485 @@
       },
       "expected": null,
       "error": "No task ID"
+    },
+    {
+      "name": "generate_55",
+      "action": "seedream_generate_image",
+      "input": {
+        "model": "doubao-seedream-5-5-261028",
+        "prompt": "Generate 55 fixture",
+        "size": "1024x1024"
+      },
+      "route": "/seedream/images",
+      "request": {
+        "model": "doubao-seedream-5-5-261028",
+        "prompt": "Generate 55 fixture",
+        "size": "1024x1024",
+        "async": true,
+        "response_format": "url"
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "task_id": "task-generate-55"
+        }
+      },
+      "expected": {
+        "status": "pending",
+        "success": false,
+        "task_id": "task-generate-55",
+        "trace_id": "",
+        "media_urls": [],
+        "data": {
+          "task_id": "task-generate-55"
+        },
+        "result": {
+          "task_id": "task-generate-55"
+        }
+      },
+      "error": null
+    },
+    {
+      "name": "edit_55",
+      "action": "seedream_edit_image",
+      "input": {
+        "model": "doubao-seedream-5-5-261028",
+        "prompt": "Edit 55 fixture",
+        "size": "1K",
+        "image": "[\"https://example.test/reference.png\"]",
+        "background": "auto"
+      },
+      "route": "/seedream/images",
+      "request": {
+        "model": "doubao-seedream-5-5-261028",
+        "prompt": "Edit 55 fixture",
+        "size": "1K",
+        "image": [
+          "https://example.test/reference.png"
+        ],
+        "background": "auto",
+        "async": true,
+        "response_format": "url"
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "task_id": "task-edit-55"
+        }
+      },
+      "expected": {
+        "status": "pending",
+        "success": false,
+        "task_id": "task-edit-55",
+        "trace_id": "",
+        "media_urls": [],
+        "data": {
+          "task_id": "task-edit-55"
+        },
+        "result": {
+          "task_id": "task-edit-55"
+        }
+      },
+      "error": null
+    },
+    {
+      "name": "generate_flash",
+      "action": "seedream_generate_image",
+      "input": {
+        "model": "doubao-seedream-5-0-flash-260915",
+        "prompt": "Generate flash fixture",
+        "size": "1.5K"
+      },
+      "route": "/seedream/images",
+      "request": {
+        "model": "doubao-seedream-5-0-flash-260915",
+        "prompt": "Generate flash fixture",
+        "size": "1.5K",
+        "async": true,
+        "response_format": "url"
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "task_id": "task-generate-flash"
+        }
+      },
+      "expected": {
+        "status": "pending",
+        "success": false,
+        "task_id": "task-generate-flash",
+        "trace_id": "",
+        "media_urls": [],
+        "data": {
+          "task_id": "task-generate-flash"
+        },
+        "result": {
+          "task_id": "task-generate-flash"
+        }
+      },
+      "error": null
+    },
+    {
+      "name": "edit_flash",
+      "action": "seedream_edit_image",
+      "input": {
+        "model": "doubao-seedream-5-0-flash-260915",
+        "prompt": "Edit flash fixture",
+        "size": "1K",
+        "image": "https://example.test/reference.png",
+        "background": "transparent"
+      },
+      "route": "/seedream/images",
+      "request": {
+        "model": "doubao-seedream-5-0-flash-260915",
+        "prompt": "Edit flash fixture",
+        "size": "1K",
+        "image": "https://example.test/reference.png",
+        "background": "transparent",
+        "output_format": "png",
+        "async": true,
+        "response_format": "url"
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "task_id": "task-edit-flash"
+        }
+      },
+      "expected": {
+        "status": "pending",
+        "success": false,
+        "task_id": "task-edit-flash",
+        "trace_id": "",
+        "media_urls": [],
+        "data": {
+          "task_id": "task-edit-flash"
+        },
+        "result": {
+          "task_id": "task-edit-flash"
+        }
+      },
+      "error": null
+    },
+    {
+      "name": "decompose_55",
+      "action": "seedream_decompose_image",
+      "input": {
+        "model": "doubao-seedream-5-5-261028",
+        "image": "https://example.test/reference.png",
+        "prompt": "Keep the headline editable",
+        "size": "1.5K",
+        "layer_decomposition_options": {
+          "max_images": 100,
+          "text_recognition": true
+        }
+      },
+      "route": "/seedream/images",
+      "request": {
+        "model": "doubao-seedream-5-5-261028",
+        "image": "https://example.test/reference.png",
+        "prompt": "Keep the headline editable",
+        "size": "1.5K",
+        "layer_decomposition_options": {
+          "max_images": 100,
+          "text_recognition": true
+        },
+        "layer_decomposition": true,
+        "async": true,
+        "response_format": "url"
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "task_id": "layered-55"
+        }
+      },
+      "expected": {
+        "status": "pending",
+        "success": false,
+        "task_id": "layered-55",
+        "trace_id": "",
+        "media_urls": [],
+        "data": {
+          "task_id": "layered-55"
+        },
+        "result": {
+          "task_id": "layered-55"
+        }
+      },
+      "error": null
+    },
+    {
+      "name": "decompose_flash",
+      "action": "seedream_decompose_image",
+      "input": {
+        "model": "doubao-seedream-5-0-flash-260915",
+        "image": "https://example.test/reference.png",
+        "size": "2K"
+      },
+      "route": "/seedream/images",
+      "request": {
+        "model": "doubao-seedream-5-0-flash-260915",
+        "image": "https://example.test/reference.png",
+        "size": "2K",
+        "layer_decomposition": true,
+        "async": true,
+        "response_format": "url"
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "task_id": "layered-flash"
+        }
+      },
+      "expected": {
+        "status": "pending",
+        "success": false,
+        "task_id": "layered-flash",
+        "trace_id": "",
+        "media_urls": [],
+        "data": {
+          "task_id": "layered-flash"
+        },
+        "result": {
+          "task_id": "layered-flash"
+        }
+      },
+      "error": null
+    },
+    {
+      "name": "decompose_legacy_default",
+      "action": "seedream_decompose_image",
+      "input": {
+        "image": "https://example.test/reference.png"
+      },
+      "route": "/seedream/images",
+      "request": {
+        "model": "doubao-seedream-5-0-pro-260628",
+        "image": "https://example.test/reference.png",
+        "size": "auto",
+        "layer_decomposition": true,
+        "async": true,
+        "response_format": "url"
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "task_id": "layered-pro"
+        }
+      },
+      "expected": {
+        "status": "pending",
+        "success": false,
+        "task_id": "layered-pro",
+        "trace_id": "",
+        "media_urls": [],
+        "data": {
+          "task_id": "layered-pro"
+        },
+        "result": {
+          "task_id": "layered-pro"
+        }
+      },
+      "error": null
+    },
+    {
+      "name": "flash_rejects_55_options",
+      "action": "seedream_decompose_image",
+      "input": {
+        "model": "doubao-seedream-5-0-flash-260915",
+        "image": "https://example.test/reference.png",
+        "layer_decomposition_options": {
+          "max_images": 100,
+          "text_recognition": true
+        }
+      },
+      "route": "/seedream/images",
+      "request": null,
+      "response": null,
+      "expected": null,
+      "error": "Layer options require Seedream 5.5"
+    },
+    {
+      "name": "55_rejects_too_many_layers",
+      "action": "seedream_decompose_image",
+      "input": {
+        "model": "doubao-seedream-5-5-261028",
+        "image": "https://example.test/reference.png",
+        "layer_decomposition_options": {
+          "max_images": 101
+        }
+      },
+      "route": "/seedream/images",
+      "request": null,
+      "response": null,
+      "expected": null,
+      "error": "layer_decomposition_options/max_images"
+    },
+    {
+      "name": "55_requires_single_layer_input",
+      "action": "seedream_decompose_image",
+      "input": {
+        "model": "doubao-seedream-5-5-261028",
+        "image": "[\"https://example.test/reference.png\", \"https://example.test/second.png\"]"
+      },
+      "route": "/seedream/images",
+      "request": null,
+      "response": null,
+      "expected": null,
+      "error": "requires exactly one reference image"
+    },
+    {
+      "name": "flash_rejects_unsupported_pixels",
+      "action": "seedream_generate_image",
+      "input": {
+        "model": "doubao-seedream-5-0-flash-260915",
+        "prompt": "Fixture",
+        "size": "320x320"
+      },
+      "route": "/seedream/images",
+      "request": null,
+      "response": null,
+      "expected": null,
+      "error": "outside the pixel or aspect-ratio range"
+    },
+    {
+      "name": "retrieve_original_55_layers",
+      "action": "seedream_task_retrieve",
+      "input": {
+        "task_id": "layered-55",
+        "wait_seconds": 0
+      },
+      "route": "/seedream/tasks",
+      "request": {
+        "action": "retrieve",
+        "id": "layered-55"
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "id": "layered-55",
+          "trace_id": "layered-55-trace",
+          "finished_at": 1,
+          "response": {
+            "success": true,
+            "task_id": "layered-55",
+            "data": [
+              {
+                "image_url": "https://example.test/base.jpg",
+                "z_index": 0,
+                "size": "1024x1024"
+              },
+              {
+                "image_url": "https://example.test/headline.png",
+                "z_index": 1,
+                "name": "headline",
+                "bounding_box": {
+                  "absolute": [
+                    14,
+                    22,
+                    180,
+                    50
+                  ],
+                  "normalized": [
+                    14,
+                    22,
+                    176,
+                    49
+                  ]
+                },
+                "text_recognition": {
+                  "text": "Sale",
+                  "lines": []
+                }
+              }
+            ],
+            "usage": {
+              "generated_images": 2,
+              "input_images": 1
+            }
+          }
+        }
+      },
+      "expected": {
+        "status": "succeeded",
+        "success": true,
+        "task_id": "layered-55",
+        "trace_id": "layered-55-trace",
+        "media_urls": [
+          "https://example.test/base.jpg",
+          "https://example.test/headline.png"
+        ],
+        "data": [
+          {
+            "image_url": "https://example.test/base.jpg",
+            "z_index": 0,
+            "size": "1024x1024"
+          },
+          {
+            "image_url": "https://example.test/headline.png",
+            "z_index": 1,
+            "name": "headline",
+            "bounding_box": {
+              "absolute": [
+                14,
+                22,
+                180,
+                50
+              ],
+              "normalized": [
+                14,
+                22,
+                176,
+                49
+              ]
+            },
+            "text_recognition": {
+              "text": "Sale",
+              "lines": []
+            }
+          }
+        ],
+        "result": {
+          "success": true,
+          "task_id": "layered-55",
+          "data": [
+            {
+              "image_url": "https://example.test/base.jpg",
+              "z_index": 0,
+              "size": "1024x1024"
+            },
+            {
+              "image_url": "https://example.test/headline.png",
+              "z_index": 1,
+              "name": "headline",
+              "bounding_box": {
+                "absolute": [
+                  14,
+                  22,
+                  180,
+                  50
+                ],
+                "normalized": [
+                  14,
+                  22,
+                  176,
+                  49
+                ]
+              },
+              "text_recognition": {
+                "text": "Sale",
+                "lines": []
+              }
+            }
+          ],
+          "usage": {
+            "generated_images": 2,
+            "input_images": 1
+          }
+        }
+      },
+      "error": null
     }
   ]
 }

@@ -1,6 +1,6 @@
 # Seedream Activepieces Piece
 
-本 Piece 通过 Ace Data Cloud 提供 Seedream 动作。Activepieces 0.92.2 及以上版本可由管理员在 **Catalogue → Pieces → Install Piece → NPM Registry** 安装 `@acedatacloud/piece-seedream`（本源码目标为 `0.1.6`，已发布版本请查看 npm）。npm 发布不等于进入 Activepieces 官方共享目录。
+本 Piece 通过 Ace Data Cloud 提供 Seedream 动作。Activepieces 0.92.2 及以上版本可由管理员在 **Catalogue → Pieces → Install Piece → NPM Registry** 安装 `@acedatacloud/piece-seedream`。当前源码与内置示例对应 `0.1.7`。安装前查看 [npm 正式版本](https://www.npmjs.com/package/@acedatacloud/piece-seedream)，使用旧版时从对应 Git tag 取示例。管理员从实例目录安装自定义 Piece。
 
 1. 在 [Ace Data Cloud Applications](https://platform.acedata.cloud/console/applications?utm_source=opensource&utm_medium=referral&utm_campaign=evergreen) 注册或登录。页面会自动准备好**通用应用**卡片。若卡片尚无 Key，请先选择**创建 API Key**。
 2. 使用**通用应用**卡片，并确认账号具备 **Seedream** 权限。通用 Key 可访问账号已获授权的服务；专用 Key 仅限对应服务。
@@ -12,7 +12,9 @@
 
 批量查询支持 1–50 个原任务 ID，可逐行、逗号分隔或使用 JSON 数组。结果按请求顺序返回，缺失任务标为 `not_found`；只有全部任务成功才算整体成功。组图 `partial` 只返回成功图片，不暴露失败项预览；未完成或失败任务的预览不会当最终结果返回。
 
-动作列表及公开 API 映射见 [English README](README.md)。源契约参照 [Dify 服务插件](https://github.com/AceDataCloud/SeedreamDify) `f47ac6b322eed59a3bb3ef924ea9fa82ea120ad4`；本 Piece 的源码、npm、实例安装和真实调用分别验收。
+生成和编辑支持 Seedream 5.5、5.0 Flash、5.0 Pro、5.0 Lite、4.5 和 4.0，默认仍为 5.0 Lite。图像字段接受 URL、Base64 或 JSON 数组。 [动作列表](README.md) · [Seedream Images API](https://platform.acedata.cloud/api/v1/apis/86ad30f3-0bc8-4b9b-b019-b9fa5b05672e/)
+
+拆层支持 5.5、5.0 Flash 和 5.0 Pro，默认仍为 Pro，只接收一张 PNG 或 JPEG。5.5 可在 **Layer options** 输入 `{"max_images": 20, "text_recognition": true}`，总数范围为 2–100，包含底图。结果使用 URL，查询保留 API 返回的图层坐标、堆叠顺序、识别文字和用量。
 
 API 请求验证 HTTPS 证书，且仅访问 `api.acedata.cloud`。网络失败与 HTTP 错误不自动重试；重新创建前先查请求历史。此传输方式不支持 HTTPS 代理配置。
 
