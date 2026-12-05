@@ -22,10 +22,11 @@ test('partial groups expose only successful images and suppress failed previews'
   const result = normalizeResult({ id: 'task', finished_at: 1, response: { success: true, data: [
     { image_url: 'https://example.test/good.png' },
     { error: { code: 'failed' }, image_url: 'https://example.test/bad.png' },
+    { success: false, image_url: 'https://example.test/failed-preview.png', b64_json: 'failed-encoded' },
   ] } }, 'task', { retrieved: true, partialAllowed: true });
   assert.equal(result.status, 'partial'); assert.equal(result.success, false);
   assert.deepEqual(result.media_urls, ['https://example.test/good.png']);
-  assert.doesNotMatch(JSON.stringify(result), /bad\.png/);
+  assert.doesNotMatch(JSON.stringify(result), /bad\.png|failed-preview|failed-encoded/);
 });
 
 test('batch lookup preserves requested order and reports missing records', async () => {

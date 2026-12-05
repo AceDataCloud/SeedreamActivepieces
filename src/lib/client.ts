@@ -1,7 +1,7 @@
 import Ajv2020 from 'ajv/dist/2020';
 import { httpClient } from './secure-http';
 
-import { endpoints, serviceName, taskPath, type EndpointSpec } from './contracts';
+import { endpoints, layerModels, seedreamModels, serviceName, taskPath, type EndpointSpec } from './contracts';
 
 type Values = Record<string, unknown>;
 type JsonSchema = Record<string, unknown>;
@@ -125,6 +125,7 @@ function parseTaskIds(value: unknown): string[] {
 function adapt(service: string, params: Values, endpoint: EndpointSpec): Values {
   const result = { ...params };
   if (service === 'Seedream') {
+    if (result.model === '') delete result.model;
     if ('image_urls' in result && !('image' in result)) {
       result.image = coerce(result.image_urls, 'image_urls', { type: 'array', items: { type: 'string' } });
       delete result.image_urls;
@@ -156,18 +157,55 @@ function adapt(service: string, params: Values, endpoint: EndpointSpec): Values 
 
 function finalize(service: string, body: Values, endpoint: EndpointSpec): void {
   if (service === 'Seedream' && endpoint.path.endsWith('/images')) {
-    if (['edit', 'decompose'].includes(endpoint.operation) && !body.image) throw new Error('A reference image is required.');
-    if (endpoint.operation !== 'decompose' && !body.prompt) throw new Error('A prompt is required.');
-    const pro = body.model === 'doubao-seedream-5-0-pro-260628';
-    if (pro) {
-      delete body.stream;
-      const images = Array.isArray(body.image) ? body.image : body.image ? [body.image] : [];
-      if (images.length > 10) throw new Error('Seedream 5.0 Pro accepts at most 10 reference images.');
-      if (body.sequential_image_generation === 'auto' || body.tools) throw new Error('Sequential generation and web search require a supporting Lite model.');
-    } else if (body.background || body.layer_decomposition) {
-      throw new Error('Layer decomposition and background control require Seedream 5.0 Pro.');
+    const model = string(body.model);
+    const layerModel = layerModels.includes(model);
+    const decomposing = body.layer_decomposition === true;
+    const images = Array.isArray(body.image) ? body.image : body.image ? [body.image] : [];
+    if (['edit', 'decompose'].includes(endpoint.operation) && images.length === 0) {
+      throw new Error('A reference image is required.');
     }
-    if (body.layer_decomposition && body.background) throw new Error('Layer decomposition and background control cannot be combined.');
+    if (!decomposing && !body.prompt) throw new Error('A prompt is required.');
+    if (layerModel) {
+      delete body.stream;
+      if (body.sequential_image_generation !== undefined || body.sequential_image_generation_options || body.tools) {
+        throw new Error('Sequential generation and web search require a supporting model.');
+      }
+    } else if (body.background || decomposing) {
+      throw new Error('Layer decomposition and background control require Seedream 5.5, 5.0 Pro, or 5.0 Flash.');
+    } else {
+      delete body.layer_decomposition;
+    }
+
+    const customSize = /^(\d+)x(\d+)$/.exec(string(body.size));
+    if (layerModel && !decomposing && customSize) {
+      const width = Number(customSize[1]);
+      const height = Number(customSize[2]);
+      const pixels = width * height;
+      const ratio = width / height;
+      if (pixels < 921_600 || pixels > 4_624_220 || ratio < 1 / 16 || ratio > 16) {
+        throw new Error('Custom size is outside the pixel or aspect-ratio range for the selected model.');
+      }
+    }
+    if (decomposing && (images.length !== 1 || !string(images[0]).trim())) {
+      throw new Error('Layer decomposition requires exactly one reference image.');
+    }
+    if (decomposing && body.background) {
+      throw new Error('Layer decomposition and background control cannot be combined.');
+    }
+    if (body.layer_decomposition_options !== undefined && (model !== seedreamModels.seedream55 || !decomposing)) {
+      throw new Error('Layer options require Seedream 5.5 with layer decomposition.');
+    }
+    if ((model === seedreamModels.seedream55 || model === seedreamModels.flash)
+      && object(body.optimize_prompt_options).mode === 'fast') {
+      throw new Error('The selected model supports standard prompt optimization.');
+    }
+    if (body.background === 'auto' && model !== seedreamModels.seedream55) {
+      throw new Error('Auto background requires Seedream 5.5.');
+    }
+    if (body.background && (model === seedreamModels.pro || (model === seedreamModels.flash && body.background === 'transparent'))
+      && images.length !== 1) {
+      throw new Error('This background mode requires exactly one reference image.');
+    }
     if (body.background === 'transparent') body.output_format = 'png';
   }
   if (service === 'HappyHorse' && endpoint.path.endsWith('/videos')) {
@@ -284,7 +322,7 @@ function clean(value: unknown, hideMedia = false): unknown {
   if (value === null || typeof value !== 'object') return value;
   const item = object(value);
   const state = string(item.state || item.status).toLowerCase();
-  const hidden = hideMedia || Boolean(item.error) || failed.has(state) || pending.has(state);
+  const hidden = hideMedia || Boolean(item.error) || item.success === false || failed.has(state) || pending.has(state);
   return Object.fromEntries(Object.entries(item)
     .filter(([key]) => !sensitiveKeys.has(key.toLowerCase()) && !sensitivePattern.test(key))
     .filter(([key]) => !hidden || !/(^url$|_urls?$|^b64_json$)/i.test(key))
